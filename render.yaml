@@ -1,0 +1,25 @@
+# Render deployment blueprint.
+# In Render: New → Blueprint → connect this repo → it reads this file.
+# Secrets marked `sync: false` are entered once in the Render dashboard.
+services:
+  - type: web
+    name: sales-copilot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: APIFY_TOKEN
+        sync: false
+      - key: GOOGLE_SHEET_ID
+        sync: false
+      - key: CLAUDE_MODEL
+        value: claude-sonnet-4-6
+      # The Google service-account JSON is added as a Render "Secret File"
+      # named service-account.json; Render mounts it at /etc/secrets/.
+      - key: GOOGLE_SERVICE_ACCOUNT_FILE
+        value: /etc/secrets/service-account.json
+      - key: TYPEFORM_WEBHOOK_SECRET
+        sync: false

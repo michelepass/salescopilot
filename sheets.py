@@ -63,5 +63,7 @@ def append_lead(lead: dict, brief: dict) -> None:
         brief.get("icp_fit_reason", ""),
         brief.get("icebreaker", ""),
     ]
-    ws.append_row(row, value_input_option="USER_ENTERED")
+    # RAW = store values exactly as-is (keeps the leading "+" on phone numbers;
+    # USER_ENTERED would treat "+1555..." like a formula and strip it).
+    ws.append_row(row, value_input_option="RAW")
     log.info("Appended lead %s to Google Sheet", lead.get("email"))
